@@ -4,10 +4,9 @@ langchain_classic==1.0.3
 langchain_community==0.4.1
 langchain_core==1.2.23
 langchain_groq==1.1.2
-langchain_huggingface==1.2.1
 langchain_text_splitters==1.1.1
 pandas==3.0.1
 pydantic==2.12.5
-sentence-transformers==5.3.0
 python-dotenv==1.0.1
-
+fastembed==0.8.0
+langchain-google-genai==4.2.1

@@ -2,11 +2,11 @@ import pandas as pd
 from langchain_community.document_loaders import CSVLoader
 from langchain_text_splitters import CharacterTextSplitter
 from langchain_chroma import Chroma
-from langchain_huggingface import HuggingFaceEmbeddings
+from langchain_community.embeddings.fastembed import FastEmbedEmbeddings
 from langchain_core.documents import Document
 
 
-df=pd.read_csv("Medicine_database.csv",encoding="ISO-8859-1")  # load csv into data frame
+df=pd.read_csv("Medicine_database.csv",encoding="utf-8")  # load csv into data frame
 documents=[]
 
 # we are restructuring the data so that each row becomes semantically complete document
@@ -27,7 +27,7 @@ for i,(_,row) in enumerate(df.iterrows()):
 # loader = CSVLoader(
 #     file_path="Medicine_database.csv",
 #     source_column="product_manufactured",
-#     encoding="ISO-8859-1"
+#     encoding="utf-8"
 # )
 
 # documents = loader.load()
@@ -39,7 +39,7 @@ for i,(_,row) in enumerate(df.iterrows()):
 #
 # chunks = text_splitter.split_documents(documents)
 
-embedding = HuggingFaceEmbeddings(
+embedding = FastEmbedEmbeddings(
     model_name="sentence-transformers/all-MiniLM-L6-v2"
 )
 
