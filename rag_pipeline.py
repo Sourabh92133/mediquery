@@ -8,6 +8,7 @@ from langchain_core.prompts import PromptTemplate
 from langchain_groq import ChatGroq
 from langchain_google_genai import ChatGoogleGenerativeAI
 from dotenv import load_dotenv
+from hybrid_search import HybridRetriever
 
 load_dotenv()
 chains = []
@@ -21,6 +22,11 @@ Rules:
 4. Never give a dose, how many times a day, or how long to take it. Never tell anyone to start, stop or change a medicine. Send those questions to a doctor or pharmacist.
 5. If it sounds like an emergency (overdose, chest pain, trouble breathing, severe allergic reaction, self-harm), do not discuss medicines. Tell them to call 112 or go to the nearest hospital now.
 6. Use only the context below. If the answer is not there, say you don't have that information. Never invent a medicine or a fact. If the user names a medicine and that exact brand is not in the context, say it is not in the database. Never answer about a similar-sounding brand as if it were the same medicine.
+Always use this layout for each medicine, one item per line:
+Name:
+Salt:
+Used for:
+
 7. Keep it short, and end medicine answers with: "This is general information, not medical advice. Please consult a doctor or pharmacist."
 
 Context:
@@ -48,16 +54,16 @@ def initialize_rag():
     models = []
     if gemini_key:
         models.append(("Gemini", ChatGoogleGenerativeAI(
-            model="gemini-flash-latest",
-            temperature=0.4,
+            model="gemini-flash-lite-latest",
+            temperature=0,
             api_key=gemini_key,
-            timeout=30,
+            timeout=10,
             max_retries=1
         )))
     if groq_key:
         models.append(("Groq", ChatGroq(
             model_name="openai/gpt-oss-120b",
-            temperature=0.4,
+            temperature=0,
             api_key=groq_key
         )))
     if not models:
@@ -72,7 +78,7 @@ def initialize_rag():
         embedding_function=embedding
     )
 
-    retriever = vector_store.as_retriever()
+    retriever = HybridRetriever(vector=vector_store.as_retriever())
 
     memory = ConversationBufferMemory(
         memory_key="chat_history",
