@@ -1,0 +1,1 @@
+{ "rewrites": [ { "source": "/ask", "destination": "https://mediquery-be2e.onrender.com/ask" } ] }
